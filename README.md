@@ -15,10 +15,10 @@ Requires Rust 1.99 or later. The examples use Laravel for Rust 0.1.4 and the Lar
 
 ## Install the package
 
-From the root of an existing Laravel for Rust application, add this entry under `[dependencies]` in `Cargo.toml` once the package is available on crates.io.
+Add this entry under `[dependencies]` in your Laravel for Rust application's `Cargo.toml` to install from crates.io.
 
 ```toml
-laravel-lucid-rust = { version = "0.1.0", default-features = false, features = ["laravel"] }
+laravel-lucid-rust = { version = "0.1.1", default-features = false, features = ["laravel"] }
 ```
 
 For a local checkout, use a path relative to your application's `Cargo.toml`. The following example assumes you cloned `laravel-lucid-rust` next to your application.

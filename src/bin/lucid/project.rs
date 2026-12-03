@@ -94,13 +94,13 @@ impl Project {
     pub(super) fn install_dependency(&self, local: Option<&Path>) -> Result<()> {
         let path = self.path(Path::new("Cargo.toml"))?;
         let mut manifest = fs::read_to_string(&path)?.parse::<DocumentMut>()?;
-        let package = env!("CARGO_PKG_NAME");
         if manifest
             .get("dependencies")
-            .and_then(|deps| deps.get(package))
+            .and_then(|deps| deps.get("lucid-rust"))
             .is_none()
         {
             let mut dependency = InlineTable::new();
+            dependency.insert("package", env!("CARGO_PKG_NAME").into());
             dependency.insert("version", env!("CARGO_PKG_VERSION").into());
             dependency.insert("default-features", false.into());
             let mut features = toml_edit::Array::new();
@@ -109,7 +109,7 @@ impl Project {
             if let Some(local) = local {
                 dependency.insert("path", local.to_str().ok_or("non-UTF-8 Lucid checkout path")?.into());
             }
-            manifest["dependencies"][package] = value(dependency);
+            manifest["dependencies"]["lucid-rust"] = value(dependency);
             fs::write(path, manifest.to_string())?;
         }
         Ok(())
