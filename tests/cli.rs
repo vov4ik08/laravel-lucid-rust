@@ -137,11 +137,15 @@ printf '[package]\nname = "starter"\nversion = "0.1.0"\n' > "$3/Cargo.toml"
     );
     let app = root.path().join("test-app");
     assert!(app.join("src/services/mod.rs").exists());
-    assert!(
-        fs::read_to_string(app.join("Cargo.toml"))
-            .unwrap()
-            .contains("package = \"laravel-lucid-rust\"")
-    );
+    let manifest = fs::read_to_string(app.join("Cargo.toml"))
+        .unwrap()
+        .parse::<toml_edit::DocumentMut>()
+        .unwrap();
+    let dependencies = manifest["dependencies"].as_table_like().unwrap();
+    let lucid = dependencies.get("laravel-lucid-rust").unwrap();
+    assert_eq!(lucid["version"].as_str(), Some(env!("CARGO_PKG_VERSION")));
+    assert!(lucid.get("package").is_none());
+    assert!(dependencies.get("lucid-rust").is_none());
 
     let unnamed = root.path().join("in-place-app");
     fs::create_dir(&unnamed).unwrap();

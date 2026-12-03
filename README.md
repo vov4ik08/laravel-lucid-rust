@@ -18,13 +18,13 @@ Requires Rust 1.99 or later. The examples use Laravel for Rust 0.1.4 and the Lar
 From the root of an existing Laravel for Rust application, add this entry under `[dependencies]` in `Cargo.toml` once the package is available on crates.io.
 
 ```toml
-lucid-rust = { package = "laravel-lucid-rust", version = "0.1.0", default-features = false, features = ["laravel"] }
+laravel-lucid-rust = { version = "0.1.0", default-features = false, features = ["laravel"] }
 ```
 
-For a local checkout, use a path relative to your application's `Cargo.toml`. The following path matches an application that keeps the package in `crates/lucid-rust`.
+For a local checkout, use a path relative to your application's `Cargo.toml`. The following example assumes you cloned `laravel-lucid-rust` next to your application.
 
 ```toml
-lucid-rust = { package = "laravel-lucid-rust", path = "crates/lucid-rust", default-features = false, features = ["laravel"] }
+laravel-lucid-rust = { path = "../laravel-lucid-rust", default-features = false, features = ["laravel"] }
 ```
 
 The `laravel` feature adds the HTTP, validation, queue, and event integrations. Install the `lucid` CLI separately if you want generators. Rust code imports the package as `lucid_rust`.
@@ -339,14 +339,14 @@ Within a Laravel application scope, `FeatureStarted` fires before a Feature exec
 
 ## Use the CLI
 
-Install from a local checkout using the path to the crate's `Cargo.toml`.
+To install from a local checkout, run this from the application root if you cloned the package next to your application.
 
 ```sh
-cargo install --path crates/lucid-rust --locked --no-default-features --features cli
+cargo install --path ../laravel-lucid-rust --locked --no-default-features --features cli
 lucid --help
 ```
 
-After the release is available on crates.io, replace `--path crates/lucid-rust` with the package name.
+To install the published CLI, use the package name.
 
 ```sh
 cargo install laravel-lucid-rust --locked --no-default-features --features cli
@@ -377,7 +377,7 @@ In `src/app.rs`, register the generated provider in the `Application::configure(
 
 The provider mounts the service's web and API routes, views, and migrations. With the standard API prefix, the generated API entry point is `GET /api/orders`. Add `crate::services::orders::routes::channels(channel);` to the application's existing broadcast callback if you define service channels. Once you have filled in the migration, run `cargo run -- migrate`.
 
-To create a new application with the Laravel for Rust installer, run `lucid new shop --monolith`. During local development you can pass `--lucid-path /absolute/path/to/lucid-rust` to use a checkout instead of a registry release. Use `--root PATH` to point a generator at a different application.
+To create a new application with the Laravel for Rust installer, run `lucid new shop --monolith`. During local development you can pass `--lucid-path /absolute/path/to/laravel-lucid-rust` to use a checkout instead of a registry release. Use `--root PATH` to point a generator at a different application.
 
 ### Command reference
 
