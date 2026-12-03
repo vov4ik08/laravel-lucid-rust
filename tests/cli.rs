@@ -140,7 +140,7 @@ printf '[package]\nname = "starter"\nversion = "0.1.0"\n' > "$3/Cargo.toml"
     assert!(
         fs::read_to_string(app.join("Cargo.toml"))
             .unwrap()
-            .contains("lucid-rust")
+            .contains("package = \"laravel-lucid-rust\"")
     );
 
     let unnamed = root.path().join("in-place-app");

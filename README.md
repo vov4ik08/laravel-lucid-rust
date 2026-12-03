@@ -1,6 +1,6 @@
-# Lucid Rust
+# Laravel Lucid Rust
 
-Lucid Rust brings [Lucid Architecture](https://github.com/lucidarch/lucid) to Laravel for Rust. Use a **Feature** for a use case, an **Operation** for a reusable sequence of steps, and a **Job** for one step. HTTP handlers validate input and return responses. The application logic stays in units you can call from handlers, commands, workers, or tests.
+Laravel Lucid Rust brings [Lucid Architecture](https://github.com/lucidarch/lucid) to Laravel for Rust. Use a **Feature** for a use case, an **Operation** for a reusable sequence of steps, and a **Job** for one step. HTTP handlers validate input and return responses. The application logic stays in units you can call from handlers, commands, workers, or tests.
 
 Requires Rust 1.99 or later. The examples use Laravel for Rust 0.1.4 and the Laravel application layout.
 
@@ -18,13 +18,13 @@ Requires Rust 1.99 or later. The examples use Laravel for Rust 0.1.4 and the Lar
 From the root of an existing Laravel for Rust application, add this entry under `[dependencies]` in `Cargo.toml` once the package is available on crates.io.
 
 ```toml
-lucid-rust = { version = "0.1.0", default-features = false, features = ["laravel"] }
+lucid-rust = { package = "laravel-lucid-rust", version = "0.1.0", default-features = false, features = ["laravel"] }
 ```
 
 For a local checkout, use a path relative to your application's `Cargo.toml`. The following path matches an application that keeps the package in `crates/lucid-rust`.
 
 ```toml
-lucid-rust = { path = "crates/lucid-rust", default-features = false, features = ["laravel"] }
+lucid-rust = { package = "laravel-lucid-rust", path = "crates/lucid-rust", default-features = false, features = ["laravel"] }
 ```
 
 The `laravel` feature adds the HTTP, validation, queue, and event integrations. Install the `lucid` CLI separately if you want generators. Rust code imports the package as `lucid_rust`.
@@ -349,7 +349,7 @@ lucid --help
 After the release is available on crates.io, replace `--path crates/lucid-rust` with the package name.
 
 ```sh
-cargo install lucid-rust --locked --no-default-features --features cli
+cargo install laravel-lucid-rust --locked --no-default-features --features cli
 ```
 
 Run generators from the application's root. Choose `init:micro` to place Features and Operations in `src/features` and `src/operations`. Choose `init:monolith` to group Features and Operations by service under `src/services/<service>`. Both layouts can share Jobs and Requests under `src/domains/<domain>`.

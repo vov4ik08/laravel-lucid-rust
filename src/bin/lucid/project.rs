@@ -100,6 +100,7 @@ impl Project {
             .is_none()
         {
             let mut dependency = InlineTable::new();
+            dependency.insert("package", env!("CARGO_PKG_NAME").into());
             dependency.insert("version", env!("CARGO_PKG_VERSION").into());
             dependency.insert("default-features", false.into());
             let mut features = toml_edit::Array::new();

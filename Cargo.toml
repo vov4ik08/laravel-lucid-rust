@@ -1,15 +1,19 @@
 [package]
-name = "lucid-rust"
+name = "laravel-lucid-rust"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
 description = "Lucid Architecture runtime and scaffolding for Laravel for Rust"
 license = "MIT"
 readme = "README.md"
-documentation = "https://docs.rs/lucid-rust"
+documentation = "https://docs.rs/laravel-lucid-rust"
+repository = "https://github.com/vov4ik08/laravel-lucid-rust"
 keywords = ["lucid", "laravel", "architecture", "async"]
 categories = ["asynchronous", "web-programming"]
 include = ["src/**", "tests/**", "README.md", "LICENSE"]
+
+[lib]
+name = "lucid_rust"
 
 [features]
 default = ["laravel", "cli"]

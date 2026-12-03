@@ -35,7 +35,7 @@ enum Command {
         monolith: bool,
         #[arg(long)]
         installer: Option<PathBuf>,
-        /// Use a local lucid-rust checkout in the generated manifest.
+        /// Use a local Laravel Lucid Rust checkout in the generated manifest.
         #[arg(long)]
         lucid_path: Option<PathBuf>,
     },
